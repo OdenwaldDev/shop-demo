@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#08090B">
+<title>Danke, bezahlt · Drop 01 · 1896 Shop</title>
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Drop 01 · Seite nach der Zahlung mit PayPal („Zurück zur Händlerseite“). Albert, 07.12.2026: „Zurück zu Händler baust du auf 1896 ne DANKE BEZAHLT Seite, noch in dem Design.“
+   Statisch, keine Daten, kein Server, keine Cookies. Die Rechnungsnummer kommt als ?nr= aus dem PayPal-Link (Funktion drop-zahlung) und erscheint nur, wenn sie wie eine aussieht.
+   Ehrlich: PayPal meldet uns die Zahlung nicht von selbst, darum „sobald wir sie verbucht haben“. */
+@font-face{font-family:'Archivo';src:url(fonts/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url(fonts/plexmono-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url(fonts/plexmono-500.woff2) format('woff2');font-weight:500;font-display:swap}
+:root{color-scheme:dark;--bg:#08090B;--bg2:#0F1114;--feld:#14171B;--text:#ECEBE7;--leise:#8D929B;--linie:rgba(236,235,231,.14);--warn:#F28C28;--gruen:#3FB36F;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;--sans:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;--rand:clamp(18px,5vw,56px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.mono{font:500 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--leise)}
+.mono b{color:var(--text);font-weight:500}
+.kopf{position:absolute;inset:0 0 auto 0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 16px) var(--rand) 0}
+.marke{display:flex;align-items:center;gap:9px;text-decoration:none}
+.marke img{width:18px;height:19px;flex:none;filter:drop-shadow(0 1px 6px rgba(0,0,0,.55))}
+.punkt{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gruen);margin-right:8px;vertical-align:1px}
+.buehne{position:relative;isolation:isolate;min-height:min(78svh,720px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;
+  padding:calc(env(safe-area-inset-top,0px) + 70px) var(--rand) 0}
+.buehne .bild{position:absolute;inset:0;z-index:-2}
+.buehne .bild img{width:100%;height:100%;object-fit:cover;object-position:50% 32%;filter:saturate(.9)}
+.buehne .bild::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,11,.55) 0,rgba(8,9,11,0) 22%,rgba(8,9,11,0) 42%,rgba(8,9,11,.82) 74%,var(--bg) 100%)}
+.gross{position:absolute;z-index:-1;right:3vw;bottom:-3vw;font:800 30vw/.78 var(--sans);font-stretch:62%;color:transparent;-webkit-text-stroke:1px rgba(236,235,231,.16);pointer-events:none;user-select:none}
+h1{margin:12px 0 0;font:800 clamp(64px,19vw,150px)/.84 var(--sans);font-stretch:62%;text-transform:uppercase;letter-spacing:-.008em}
+h1 i,h2 i{font-style:normal;color:var(--warn)}
+.unter{margin:16px 0 0;max-width:34ch;color:var(--leise);font-size:17px}
+main{display:grid;gap:clamp(28px,6vw,44px);padding:clamp(28px,7vw,56px) var(--rand) 0;max-width:760px}
+.beleg{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;border:1px solid var(--linie);background:var(--feld);padding:18px 20px}
+.beleg .nr{display:block;margin-top:6px;font:500 22px/1.2 var(--mono);letter-spacing:.06em;color:var(--text)}
+.beleg .stand{font:500 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text);display:inline-flex;align-items:center}
+.text{margin:0;font-size:18px;line-height:1.55;max-width:52ch;text-wrap:pretty}
+.weiter{border-top:1px solid var(--linie);padding-top:18px;display:grid;gap:8px}
+.weiter p{margin:0;max-width:52ch;color:var(--text);text-wrap:pretty}
+.weiter a{text-underline-offset:4px;white-space:nowrap}
+.knopf{justify-self:start;display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;background:var(--text);color:#08090B;padding:18px 26px;
+  font:700 15px/1 var(--sans);font-stretch:112%;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;min-height:52px}
+.knopf:active{transform:translateY(1px)}
+h2{margin:0;font:800 clamp(40px,11vw,104px)/.86 var(--sans);font-stretch:62%;text-transform:uppercase;letter-spacing:-.008em;text-wrap:balance}
+footer{margin-top:clamp(64px,12vw,130px);border-top:1px solid var(--linie);padding:26px var(--rand) calc(env(safe-area-inset-bottom,0px) + 40px);display:grid;gap:12px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
+footer a{text-underline-offset:4px}
+@media (prefers-reduced-motion:no-preference){.buehne .bild img{animation:auf 1.4s cubic-bezier(.2,.7,.2,1) both}@keyframes auf{from{transform:scale(1.06);opacity:0}to{transform:none;opacity:1}}}
+</style>
+</head>
+<body>
+<header class="kopf">
+  <a class="marke" href="/"><img src="drop/wappen-kopf.webp" width="18" height="19" alt="" decoding="async"><span class="mono"><b>1896 Shop</b></span></a>
+  <span class="mono"><span class="punkt"></span><b>Bezahlt</b></span>
+</header>
+
+<section class="buehne" aria-label="Danke, bezahlt">
+  <div class="bild"><img src="drop/wappen-2.webp" width="1100" height="1366" alt="Das gestickte Wappen mit den drei Glocken auf dem grauen Sweater"></div>
+  <div class="gross" aria-hidden="true">01</div>
+  <p class="mono">Drop 01 · <b>Zahlung</b></p>
+  <h1>Danke<i>.</i><br>Bezahlt<i>.</i></h1>
+  <p class="unter">Schön, dass du von Anfang an dabei bist.</p>
+</section>
+
+<main>
+  <div class="beleg" id="beleg" hidden>
+    <div><span class="mono">Rechnung</span><b class="nr" id="nr"></b></div>
+    <span class="stand"><span class="punkt"></span>Zahlung abgeschickt</span>
+  </div>
+  <p class="text">Deine Zahlung per PayPal ist raus. Sobald wir sie verbucht haben, bekommst du von uns die Bestätigung mit der bezahlten Rechnung per Mail. Du musst sonst nichts weiter tun.</p>
+  <div class="weiter">
+    <span class="mono">Wie es weitergeht</span>
+    <p>Sobald die Sweater da sind, melden wir uns mit dem Termin für die Übergabe am Sportplatz Mörlenbach. Fragen bis dahin: <a href="mailto:fussball@sv-moerlenbach.de">fussball@sv-moerlenbach.de</a></p>
+  </div>
+  <a class="knopf" href="/">Zurück zum Drop</a>
+  <h2>Trag, wo du herkommst<i>.</i></h2>
+</main>
+
+<footer>
+  <span class="mono"><b>SV Mörlenbach 1896 e.V.</b> · 1896 Shop</span>
+  <nav class="mono"><a href="/#impressum">Impressum</a><a href="/#datenschutz">Datenschutz</a></nav>
+</footer>
+<script>
+(function(){ try{ var n = (new URLSearchParams(location.search).get('nr') || '').toUpperCase();
+  if(/^[A-Z0-9]{2,8}-\d{3}$/.test(n)){ document.getElementById('nr').textContent = n; document.getElementById('beleg').hidden = false; } }catch(e){} })();
+</script>
+</body>
+</html>
