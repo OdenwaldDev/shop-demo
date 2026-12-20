@@ -14,14 +14,14 @@ if (STORE_ZU) {
       + '<p style="margin:0;font:500 12px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:#8D929B">SV Mörlenbach 1896 e.V.</p>'
       + '<h1 id="zuTitel" style="margin:0;font-size:clamp(34px,9vw,56px);line-height:1;font-weight:800"></h1>'
       + '<p id="zuText" style="margin:0;font-size:16px;line-height:1.5;color:#C5C7CC"></p>'
-      + '<a href="' + b + '" style="display:inline-block;margin-top:6px;padding:16px 24px;background:#ECEBE7;color:#08090B;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none">Zum Drop 001</a>'
+      + '<a href="' + b + '" style="display:inline-block;margin-top:6px;padding:16px 24px;background:#ECEBE7;color:#08090B;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none">Zum 1896 Shop</a>'
       + '</div></main>';
     document.getElementById('zuTitel').textContent = titel; document.getElementById('zuText').textContent = text;
   };
   const rpc = (fn, args) => fetch(SHOP.url + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SHOP.anon, Authorization: 'Bearer ' + SHOP.anon }, body: JSON.stringify(args) })
     .then(r => r.json().catch(() => null).then(j => { if (!r.ok) throw new Error('nein'); return j; }));
   const los = () => {
-    if (!nl) return zeig('Der Store öffnet bald.', 'Bis dahin gibt es den ersten Drop, nur mit Passwort.');
+    if (!nl) return location.replace(b);
     if (nl[1] === 'abgemeldet') return zeig('Du bist abgemeldet.', 'Du bekommst keine Neuigkeiten mehr von uns.');
     if (!nl[2]) return zeig('Der Link gilt nicht mehr.', 'Trag dich einfach noch einmal ein.');
     zeig('Einen Moment …', '');
