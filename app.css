@@ -1580,3 +1580,119 @@ body[data-w="street"] .kaufbox .kopfzeile #preis{font-family:var(--f-mono);font-
 .unterleiste .merk{flex:none;width:46px;height:46px;border-radius:var(--radius);box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center}
 .unterleiste .merk svg{width:20px}
 .unterleiste .merk.on svg{fill:var(--orange);stroke:var(--orange)}
+
+/* =====================================================================
+   NACHT 2027 · dunkel und edel (Albert, 31.12.2026)
+   Eine Schicht über allem: Tokens je Welt dunkel, Flächen, Panels,
+   Formulare. Welten behalten ihre Schrift und ihren Akzent.
+   ===================================================================== */
+:root{
+  --n0:#08090B; --n1:#0E0F12; --n2:#15161A; --n3:#1D1F24; --n4:#272A30;
+  --nf:#ECEAE4; --nm:#8F8D88; --nl:rgba(236,234,228,.10); --nl2:rgba(236,234,228,.18);
+  --gold:#C9B48A;
+  color-scheme:dark;
+}
+body,body[data-w]{--bg:var(--n0);--fg:var(--nf);--muted:var(--nm);--line:var(--nl);--card:var(--n2);--on-acc:var(--n0);color-scheme:dark}
+body[data-w="home"],body:not([data-w]){--acc:var(--nf);--acc2:var(--orange)}
+body[data-w="team"]{--bg:#07090D;--card:#121620;--acc:#4C8BF5;--acc2:var(--orange);--on-acc:#fff}
+body[data-w="street"]{--bg:#0A0A0A;--card:#151515;--acc:var(--nf);--acc2:var(--gold)}
+body[data-w="fan"]{--bg:#0C0B09;--card:#18160F;--acc:var(--orange);--acc2:#F7B35C;--on-acc:#1A1206}
+
+/* Körnung und Licht: ganz leise, damit Schwarz nicht tot wirkt */
+body::after{content:"";position:fixed;inset:-50%;z-index:200;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:korn 1.2s steps(4) infinite}
+@keyframes korn{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+@media (prefers-reduced-motion:reduce){body::after{animation:none}}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60vw 40vw at 85% -10%,color-mix(in srgb,var(--acc) 9%,transparent),transparent 70%),radial-gradient(50vw 30vw at -10% 110%,color-mix(in srgb,var(--acc2) 6%,transparent),transparent 70%)}
+::selection{background:var(--nf);color:var(--n0)}
+:focus-visible{outline-color:var(--nf)}
+
+/* Typografie: ruhiger, mehr Luft */
+.kicker{color:var(--nm);letter-spacing:.18em}
+.lead{color:color-mix(in srgb,var(--nf) 62%,transparent)}
+.h-xl,.h-l{letter-spacing:-.035em}
+.num{font-feature-settings:"tnum" 1}
+
+/* Knöpfe: hell auf dunkel ist die Hauptaktion */
+.btn{--b:var(--nf);--t:var(--n0);border-radius:0;letter-spacing:.06em;text-transform:uppercase;font-size:13px;font-weight:700}
+.btn.hell{--b:var(--nf);--t:var(--n0)}
+.btn.akz{--b:var(--acc);--t:var(--on-acc)}
+.btn.rand{--b:transparent;--t:var(--nf);box-shadow:inset 0 0 0 1px var(--nl2)}
+.btn.rand:hover{box-shadow:inset 0 0 0 1px var(--nf)}
+.btn::before{background:var(--acc2)}
+@media (hover:hover){.btn:hover{color:var(--n0)}}
+body[data-w="team"] .btn:hover{color:#fff}
+.chip{background:var(--nf);color:var(--n0)}
+.chip.hell{background:rgba(8,9,11,.72);color:var(--nf);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:inset 0 0 0 1px var(--nl)}
+.chip.akz{background:var(--orange);color:#1A0F02}
+
+/* Kopf und Leiste */
+.topbar{background:#000;color:color-mix(in srgb,var(--nf) 78%,transparent);border-bottom:1px solid var(--nl)}
+.hdr{background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom-color:var(--nl)}
+.oben.ueber.kompakt .hdr{background:color-mix(in srgb,var(--bg) 72%,transparent)}
+.hnav a{color:color-mix(in srgb,currentColor 80%,transparent)}
+.hnav a:hover,.hnav a.on{color:inherit}
+.menue{background:#050506;color:var(--nf)}
+
+/* Produktkacheln */
+.kachel .bildw{background:var(--card);border-radius:2px;box-shadow:inset 0 0 0 1px var(--nl)}
+.kachel .bildw::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,rgba(0,0,0,.28));pointer-events:none;z-index:1}
+.kachel .herz{background:rgba(8,9,11,.6);color:var(--nf);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.kachel .schnell{background:rgba(14,15,18,.86);color:var(--nf);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px var(--nl)}
+.kachel .schnell b{color:var(--nm)}
+.kachel .schnell button{background:var(--n3);color:var(--nf)}
+.kachel .schnell button:hover{background:var(--nf);color:var(--n0)}
+.kachel .info h3{font-weight:600;letter-spacing:0}
+.kachel .info .preis{font-weight:500;color:color-mix(in srgb,var(--nf) 80%,transparent)}
+
+/* Panels: Warenkorb, Suche, Dialoge */
+.schleier{background:rgba(0,0,0,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.lade,.suche,.dlg .box{background:var(--n1);color:var(--nf);box-shadow:0 0 0 1px var(--nl),0 40px 120px rgba(0,0,0,.6)}
+.lade-kopf,.lade-fuss,.kpos{border-color:var(--nl)!important}
+.lade-fuss{background:var(--n1)}
+.lade-kopf h2 sup,.kpos p,.suche .treffer span{color:var(--nm)}
+.versandbalken{background:var(--n2)}
+.versandbalken .spur{background:var(--nl)}
+.kpos img,.suche .treffer img,.dazu .reihe img{background:var(--n3)}
+.kpos .menge{border-color:var(--nl2)}
+.dlg .box>.zu{background:var(--n3);color:var(--nf)}
+.dlg p{color:color-mix(in srgb,var(--nf) 66%,transparent)}
+.suche .feld{border-bottom-color:var(--nf)}
+.suche .vorschlag button{background:var(--n3);color:var(--nf)}
+.suche .vorschlag button:hover{background:var(--nf);color:var(--n0)}
+
+/* Formulare */
+.feld-g input,.feld-g select,.feld-g textarea,.persbox input,.matrix .zeilen input,.code-feld input,
+.anmelden input[type=email],.anmelden input[type=tel],.anmelden input[name=vorname],.dropliste form.anmelden input[type=email]{
+  background:var(--n2)!important;color:var(--nf)!important;border-color:var(--nl2)!important}
+.feld-g input:focus,.feld-g select:focus,.feld-g textarea:focus,.persbox input:focus,.code-feld input:focus{border-color:var(--nf)!important;outline:none}
+.feld-g input.falsch,.feld-g select.falsch{border-color:#E5674F!important;background:#24130F!important}
+input::placeholder,textarea::placeholder{color:#5F5D59}
+select option{background:var(--n2);color:var(--nf)}
+
+/* Helle Inseln aus der alten Welt werden dunkel */
+.finder,.rechner,.rechner-bc,.konzept,.hinweisbox,.bank-box,.dropliste form,.t-held .karte,.karte.k-fan,.welt .w-body,.sitemap .knoten,.texte div,.ui-demo,.roadmap div,.f-collage figure,.swatch,.look-set .punkt{
+  background:var(--n2)!important;color:var(--nf)!important;box-shadow:inset 0 0 0 1px var(--nl)}
+.gtab th{background:var(--n3)!important;color:var(--nf)}
+.gtab tr.empf td{background:color-mix(in srgb,var(--acc) 14%,var(--n2))!important}
+.gtab td,.gtab th{border-color:var(--nl)!important}
+.k-fehler,.band-h.warn{background:#23130E!important;color:#F4B9A6!important}
+.schalter-k::after{background:var(--nf)!important}
+.zeiger{background:var(--nf)!important;color:var(--n0)!important}
+
+/* Fuß */
+.fuss,footer.fuss{background:#000!important;color:color-mix(in srgb,var(--nf) 70%,transparent);border-top:1px solid var(--nl)}
+@media (max-width:900px){
+  .tabbar,body[data-w] .tabbar{background:color-mix(in srgb,var(--n0) 86%,transparent)!important;color:var(--nf)!important;border-top:1px solid var(--nl)!important;backdrop-filter:saturate(1.3) blur(16px);-webkit-backdrop-filter:saturate(1.3) blur(16px)}
+  .tabbar a.on::before{background:var(--nf)}
+}
+.unterleiste{background:color-mix(in srgb,var(--n0) 86%,transparent);border-top-color:var(--nl)}
+p,li,dd{text-wrap:pretty}
+/* Lesefortschritt als Haarlinie oben, nur wo der Browser Scroll-Zeitleisten kann */
+@supports (animation-timeline:scroll()){
+  @media (prefers-reduced-motion:no-preference){
+    #haupt::before{content:"";position:fixed;left:0;right:0;top:0;height:2px;z-index:70;background:linear-gradient(90deg,var(--acc2),var(--nf));transform-origin:0 50%;transform:scaleX(0);animation:nachtLesen linear both;animation-timeline:scroll(root)}
+  }
+}
+@keyframes nachtLesen{to{transform:scaleX(1)}}
