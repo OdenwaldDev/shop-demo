@@ -1560,3 +1560,23 @@ body.tour-an .demo-pill{display:none}
 .gs-codes{display:block;margin-top:8px;padding:10px 12px;border:1.5px dashed var(--line);border-radius:var(--radius);line-height:1.7;overflow-wrap:anywhere}
 .gs-codes b.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;letter-spacing:.06em;user-select:all}
 .gs-codes small{color:var(--muted);font-size:12.5px}
+
+/* Produktseite klarer (Albert, 31.12.2026, nach appbrainy): Name und Preis in einer Zeile,
+   Material darunter, Bestand direkt an jeder Größe, gewählte Größe mit dunklem Ring, Merken auch unten. */
+.kaufbox .kopfzeile{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.kaufbox .kopfzeile h1{min-width:0}
+.kaufbox .kopfzeile #preis{flex:none;font-size:clamp(22px,2vw,28px);font-weight:750;letter-spacing:-.01em;white-space:nowrap}
+body[data-w="street"] .kaufbox .kopfzeile #preis{font-family:var(--f-mono);font-weight:500}
+.kaufbox .stoff{color:var(--muted);font-size:13.5px;margin-top:6px}
+.kaufbox .preiszeile:empty{display:none}
+.groessen button{display:grid;place-content:center;gap:2px;line-height:1.1}
+.groessen.mit-stand button{height:58px}
+.groessen button .st{font-size:10.5px;font-weight:600;letter-spacing:.01em}
+.groessen button.on{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 2.5px var(--fg)}
+.groessen button.aus{opacity:.6;background:repeating-linear-gradient(135deg,transparent 0 6px,var(--line) 6px 7px)}
+.groessen button.aus .g{text-decoration:line-through;text-decoration-thickness:1.5px}
+.groessen button.wenig::after{display:none}
+.groessen button.wenig .st{color:var(--orange)}
+.unterleiste .merk{flex:none;width:46px;height:46px;border-radius:var(--radius);box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center}
+.unterleiste .merk svg{width:20px}
+.unterleiste .merk.on svg{fill:var(--orange);stroke:var(--orange)}
